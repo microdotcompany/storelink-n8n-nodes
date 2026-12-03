@@ -1,5 +1,5 @@
 {
-	"name": "n8n-nodes-storelink",
+	"name": "@micro.company/n8n-nodes-storelink",
 	"version": "0.1.0",
 	"description": "Storelink orders, customers, products and coupons in n8n",
 	"license": "MIT",
@@ -31,6 +31,9 @@
 		"dist",
 		"!dist/tsconfig.tsbuildinfo"
 	],
+	"publishConfig": {
+		"access": "public"
+	},
 	"n8n": {
 		"n8nNodesApiVersion": 1,
 		"strict": true,

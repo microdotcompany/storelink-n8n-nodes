@@ -1,4 +1,4 @@
-# n8n-nodes-storelink
+# @micro.company/n8n-nodes-storelink
 
 This is an n8n community node. It lets you use Storelink in your n8n workflows.
 
@@ -16,7 +16,7 @@ This is an n8n community node. It lets you use Storelink in your n8n workflows.
 
 ## Installation
 
-Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes/installation/) in the n8n community nodes documentation and install `n8n-nodes-storelink`.
+Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes/installation/) in the n8n community nodes documentation and install `@micro.company/n8n-nodes-storelink`.
 
 ## Operations
 
