@@ -103,9 +103,18 @@ jobs:
         # attested commit on GitHub, and the npm tarball. It can't run before publishing, so
         # `npm run lint` applies the same rules in CI and in the release. Retries cover npm's delay
         # in serving a version it has just accepted.
+        #
+        # The scanner exits 0 when a package fails its checks, a 404 included, so the step matches
+        # its success line instead of trusting the exit code.
         run: |
+          spec="@micro.company/n8n-nodes-storelink@${GITHUB_REF_NAME}"
+          log="$RUNNER_TEMP/scan.log"
           for attempt in 1 2 3 4 5; do
-            npx --yes @n8n/scan-community-package@0.42.0 "@micro.company/n8n-nodes-storelink@${GITHUB_REF_NAME}" && exit 0
-            sleep 30
+            npx --yes @n8n/scan-community-package@0.42.0 "$spec" 2>&1 | tee "$log" || true
+            if grep -qF "✅ Package $spec has passed all security checks" "$log"; then
+              exit 0
+            fi
+            [ "$attempt" -lt 5 ] && sleep 30
           done
+          echo "::error::$spec did not pass the n8n security scan"
           exit 1
