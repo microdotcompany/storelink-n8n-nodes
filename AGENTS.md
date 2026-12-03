@@ -16,7 +16,7 @@ be approved
 
 ## This package
 
-`n8n-nodes-storelink` holds the Storelink node (declarative) and the Storelink Trigger
+`@micro.company/n8n-nodes-storelink` holds the Storelink node (declarative) and the Storelink Trigger
 (programmatic). Both call Storelink's `/apps/v1` REST API with the `storelinkApi` credential. The
 API, its contract tests, and the design spec (`docs/specs/integrations-n8n.md`) live in the private
 `microdotcompany/storelink-dashboard` repo. `/apps/v1` changes only additively.

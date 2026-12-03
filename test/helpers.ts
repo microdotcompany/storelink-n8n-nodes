@@ -6,7 +6,7 @@ export const SERVER_URL = 'https://dashboard.store.link';
 export const NODE = {
 	id: 'node-1',
 	name: 'Storelink',
-	type: 'n8n-nodes-storelink.storelink',
+	type: '@micro.company/n8n-nodes-storelink.storelink',
 	typeVersion: 1,
 	position: [0, 0] as [number, number],
 	parameters: {},
