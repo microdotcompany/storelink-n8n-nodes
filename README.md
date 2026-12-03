@@ -91,6 +91,10 @@ Built with `@n8n/node-cli` 0.55.5 against n8n 2.x.
 
 ## Version history
 
+### 0.1.3
+
+Published with npm provenance. No changes to the nodes.
+
 ### 0.1.2
 
 The package is now `n8n-nodes-storelink`. Install it under this name: the earlier scoped package installs, but its nodes fail on every execution.
