@@ -1,6 +1,6 @@
 {
 	"name": "@micro.company/n8n-nodes-storelink",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "Storelink orders, customers, products and coupons in n8n",
 	"license": "MIT",
 	"homepage": "https://store.link",
@@ -11,7 +11,7 @@
 	],
 	"author": {
 		"name": "Storelink",
-		"email": "care@store.link"
+		"email": "asif@micro.company"
 	},
 	"repository": {
 		"type": "git",
