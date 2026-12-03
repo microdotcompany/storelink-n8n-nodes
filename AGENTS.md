@@ -16,10 +16,14 @@ be approved
 
 ## This package
 
-`@micro.company/n8n-nodes-storelink` holds the Storelink node (declarative) and the Storelink Trigger
+`n8n-nodes-storelink` holds the Storelink node (declarative) and the Storelink Trigger
 (programmatic). Both call Storelink's `/apps/v1` REST API with the `storelinkApi` credential. The
 API, its contract tests, and the design spec (`docs/specs/integrations-n8n.md`) live in the private
 `microdotcompany/storelink-dashboard` repo. `/apps/v1` changes only additively.
+
+The package must stay unscoped. n8n finds a node's package by cutting the node type at its first
+dot, so a scope with a dot, such as our company scope, makes every execution fail with
+`Unrecognized node type` (https://github.com/n8n-io/n8n/issues/41041).
 
 - Write "Storelink" (one word) in anything a user reads. Addresses keep `store.link`.
 - The Resource parameter's routing runs `dropBlanks` and `throwApiError` on every request of the
