@@ -82,6 +82,7 @@ Built with `@n8n/node-cli` 0.55.5 against n8n 2.x.
 - **Create Order's Reference** makes a retry safe. Map a unique ID from an earlier step, such as a form response ID. A run with a reference Storelink has seen returns the first order instead of creating another.
 - **Line items** take a product from the list or by its slug. A product with several variants also needs a **Variant Key**, which Get Many Products returns under `variants`.
 - **Errors** show Storelink's own message. If a workflow sends too many requests, turn on **Retry On Fail** in the node's settings.
+- **Create Customer** needs an email or a phone. Pick one under **Contact**, and add the name or the other contact under **Additional Fields**.
 - **Create Coupon** makes a coupon for the whole order or for specific products. Buy X Get Y coupons can't be created here.
 
 ## Resources
@@ -90,6 +91,10 @@ Built with `@n8n/node-cli` 0.55.5 against n8n 2.x.
 - [Storelink](https://store.link)
 
 ## Version history
+
+### 0.2.0
+
+Customer > Create asks for an email or a phone, and the name moved into Additional Fields. Set up existing Customer > Create steps again after updating.
 
 ### 0.1.3
 

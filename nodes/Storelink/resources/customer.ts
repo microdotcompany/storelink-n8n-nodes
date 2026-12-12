@@ -3,6 +3,10 @@ import type { INodeProperties } from 'n8n-workflow';
 
 const show = (operation: string[]) => ({ show: { resource: ['customer'], operation } });
 
+const showForContact = (contact: 'email' | 'phone') => ({
+	show: { resource: ['customer'], operation: ['create'], contact: [contact] },
+});
+
 const BOTH_MUST_MATCH = 'Matches customers whose email and phone both match. Map one of the two.';
 
 export const customerDescription: INodeProperties[] = [
@@ -36,29 +40,71 @@ export const customerDescription: INodeProperties[] = [
 	},
 
 	{
-		displayName: 'Name',
-		name: 'name',
-		type: 'string',
-		default: '',
+		displayName: 'Contact',
+		name: 'contact',
+		type: 'options',
+		required: true,
+		options: [
+			{ name: 'Email', value: 'email' },
+			{ name: 'Phone', value: 'phone' },
+		],
+		default: 'email',
+		description:
+			'Storelink needs an email or a phone for each customer. Add the other one under Additional Fields.',
 		displayOptions: show(['create']),
-		routing: { send: { type: 'body', property: 'name' } },
 	},
 	{
 		displayName: 'Email',
 		name: 'email',
 		type: 'string',
+		required: true,
 		placeholder: 'name@email.com',
 		default: '',
-		displayOptions: show(['create']),
+		displayOptions: showForContact('email'),
 		routing: { send: { type: 'body', property: 'email' } },
 	},
 	{
 		displayName: 'Phone',
 		name: 'phone',
 		type: 'string',
+		required: true,
 		default: '',
-		displayOptions: show(['create']),
+		displayOptions: showForContact('phone'),
 		routing: { send: { type: 'body', property: 'phone' } },
+	},
+	{
+		displayName: 'Additional Fields',
+		name: 'additionalFields',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: show(['create']),
+		options: [
+			{
+				displayName: 'Email',
+				name: 'email',
+				type: 'string',
+				placeholder: 'name@email.com',
+				default: '',
+				displayOptions: { show: { '/contact': ['phone'] } },
+				routing: { send: { type: 'body', property: 'email' } },
+			},
+			{
+				displayName: 'Name',
+				name: 'name',
+				type: 'string',
+				default: '',
+				routing: { send: { type: 'body', property: 'name' } },
+			},
+			{
+				displayName: 'Phone',
+				name: 'phone',
+				type: 'string',
+				default: '',
+				displayOptions: { show: { '/contact': ['email'] } },
+				routing: { send: { type: 'body', property: 'phone' } },
+			},
+		],
 	},
 
 	...getManyFields('customer'),
